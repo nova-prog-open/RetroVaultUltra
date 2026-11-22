@@ -1,0 +1,18 @@
+[
+  {"id":"fceumm","archive":"fceumm_libretro_android.so.zip","library":"libfceumm_libretro_android.so","license":"GPL-2.0","systems":["nes"]},
+  {"id":"mednafen_supafaust","archive":"mednafen_supafaust_libretro_android.so.zip","library":"libmednafen_supafaust_libretro_android.so","license":"GPL-2.0","systems":["snes"]},
+  {"id":"sameboy","archive":"sameboy_libretro_android.so.zip","library":"libsameboy_libretro_android.so","license":"MIT","systems":["gb","gbc"]},
+  {"id":"mgba","archive":"mgba_libretro_android.so.zip","library":"libmgba_libretro_android.so","license":"MPL-2.0","systems":["gba"]},
+  {"id":"mupen64plus_next_gles3","archive":"mupen64plus_next_gles3_libretro_android.so.zip","library":"libmupen64plus_next_gles3_libretro_android.so","license":"GPL-2.0","systems":["n64"]},
+  {"id":"melondsds","archive":"melondsds_libretro_android.so.zip","library":"libmelondsds_libretro_android.so","license":"GPL-3.0","systems":["nds"]},
+  {"id":"dolphin","archive":"dolphin_libretro_android.so.zip","library":"libdolphin_libretro_android.so","license":"GPL-2.0+","systems":["gamecube","wii"]},
+  {"id":"azahar","archive":"azahar_libretro.so.zip","library":"libazahar_libretro.so","license":"GPL-2.0+","systems":["3ds"]},
+  {"id":"cemu","archive":"cemu_libretro_android.so.zip","library":"libcemu_libretro_android.so","license":"MPL-2.0","systems":["wiiu"]},
+  {"id":"gearsystem","archive":"gearsystem_libretro_android.so.zip","library":"libgearsystem_libretro_android.so","license":"GPL-3.0","systems":["sms","gg"]},
+  {"id":"blastem","archive":"blastem_libretro_android.so.zip","library":"libblastem_libretro_android.so","license":"GPL-3.0","systems":["md"]},
+  {"id":"mednafen_saturn","archive":"mednafen_saturn_libretro_android.so.zip","library":"libmednafen_saturn_libretro_android.so","license":"GPL-2.0","systems":["saturn"]},
+  {"id":"flycast","archive":"flycast_libretro_android.so.zip","library":"libflycast_libretro_android.so","license":"GPL-2.0","systems":["dreamcast"]},
+  {"id":"geolith","archive":"geolith_libretro_android.so.zip","library":"libgeolith_libretro_android.so","license":"BSD-3-Clause","systems":["neogeo"]},
+  {"id":"pcsx_rearmed","archive":"pcsx_rearmed_libretro_android.so.zip","library":"libpcsx_rearmed_libretro_android.so","license":"GPL-2.0","systems":["ps1"]},
+  {"id":"play","archive":"play_libretro_android.so.zip","library":"libplay_libretro_android.so","license":"BSD-2-Clause","systems":["ps2"]}
+]

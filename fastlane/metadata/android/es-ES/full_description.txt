@@ -1,0 +1,10 @@
+RetroVault Ultra es un organizador y host Libretro 100 % gratuito, libre y sin anuncios para gestionar tus propias copias de respaldo legales en Android.
+
+Funciones principales:
+- Biblioteca en cuadrícula estilo cartucho o lista clásica mediante Storage Access Framework (SAF) sin permisos invasivos.
+- Descarga opcional de núcleos Libretro comunitarios con validación ELF/SHA-256, carátulas automáticas y Auto-Cheats gratuitos (Libretro DB, GeckoCodes, CTRPF, PCSX2 y Cemu) con paquete offline opcional.
+- Controles táctiles redimensionables en pantalla, detección automática de mandos físicos, filtros pixel/CRT, 6 slots de Savestate y guardado SRAM persistente.
+- Multijugador local por red Wi-Fi (LAN Rollback) con detección automática mDNS.
+- Incluye la demo arcade original «Star Blaster 16» integrada para probar controles, audio, shaders y cheats al instante.
+
+Aviso importante: RetroVault Ultra NO incluye juegos comerciales, ROMs, BIOS propietarios ni claves de cifrado. Cada usuario aporta sus propias copias obtenidas legalmente.

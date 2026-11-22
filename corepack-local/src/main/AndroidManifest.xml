@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:hasCode="true"
+        android:label="SuperRetro Local Core-Pack">
+
+        <meta-data
+            android:name="com.superretro.corepack"
+            android:value="true" />
+
+        <service
+            android:name=".CorePackMarkerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.superretro.corepack.PROVIDER" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

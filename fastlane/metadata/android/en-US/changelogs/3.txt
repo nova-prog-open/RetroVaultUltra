@@ -1,0 +1,4 @@
+- Dedicated 100% FOSS flavor with zero Google Play Billing or proprietary tracking dependencies.
+- Automatic multi-source Auto-Cheats lookup + optional 39 MB offline Libretro cheat pack.
+- Improved 3D GLES3 support (Azahar OpenGL pipeline) and pinned Pause menu header/footer.
+- Included clean privacy notice and full open-source license attributions.

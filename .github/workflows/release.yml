@@ -1,0 +1,79 @@
+name: Build & Publish FOSS Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-foss-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android NDK & CMake
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;28.0.13004108" "cmake;3.31.6"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Prepare signing keystore from GitHub Secrets
+        env:
+          KEYSTORE_B64: ${{ secrets.RETROVAULT_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "${{ runner.temp }}/retrovault-release.jks"
+            echo "RETROVAULT_KEYSTORE_PATH=${{ runner.temp }}/retrovault-release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::RETROVAULT_KEYSTORE_BASE64 not set; building unsigned FOSS APK"
+          fi
+
+      - name: Build FOSS Release APK
+        env:
+          RETROVAULT_KEYSTORE_PASSWORD: ${{ secrets.RETROVAULT_KEYSTORE_PASSWORD }}
+          RETROVAULT_KEY_ALIAS: ${{ secrets.RETROVAULT_KEY_ALIAS }}
+          RETROVAULT_KEY_PASSWORD: ${{ secrets.RETROVAULT_KEY_PASSWORD }}
+        run: ./gradlew :app:assembleFossRelease --no-daemon
+
+      - name: Verify Zero Proprietary Google Billing Dependencies in FOSS
+        run: |
+          ./gradlew :app:dependencies --configuration fossReleaseRuntimeClasspath --no-daemon > "${{ runner.temp }}/foss-deps.txt"
+          ! grep -qiE 'billingclient|play-services|firebase|com\.google\.android\.gms' "${{ runner.temp }}/foss-deps.txt"
+
+      - name: Package APK and SHA-256 checksum
+        run: |
+          TAG="${GITHUB_REF_NAME:-dev}"
+          mkdir -p dist
+          APK_SRC=$(ls app/build/outputs/apk/foss/release/*.apk | head -n 1)
+          APK_OUT="dist/RetroVaultUltra-${TAG}-foss-universal.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          sha256sum "$APK_OUT" > "${APK_OUT}.sha256"
+
+      - name: Clean temporary keystore
+        if: always()
+        run: rm -f "${{ runner.temp }}/retrovault-release.jks"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/RetroVaultUltra-*.apk
+            dist/RetroVaultUltra-*.apk.sha256
+          generate_release_notes: true

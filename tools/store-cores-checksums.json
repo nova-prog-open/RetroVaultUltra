@@ -1,0 +1,130 @@
+﻿[
+    {
+        "id":  "fceumm",
+        "library":  "libfceumm_libretro_android.so",
+        "license":  "GPL-2.0",
+        "sha256":  "17d13e67597983d09fe5fca42491cdbde74557c22ea9d90437c2f3ca64e439b0",
+        "bytes":  2895280,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "mednafen_supafaust",
+        "library":  "libmednafen_supafaust_libretro_android.so",
+        "license":  "GPL-2.0",
+        "sha256":  "22f06ed62692c4170cfac1c09173e5866f92feabd21bee1b159f481dc37603cb",
+        "bytes":  1151136,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "sameboy",
+        "library":  "libsameboy_libretro_android.so",
+        "license":  "MIT",
+        "sha256":  "a0c2b1dfe2b077d235f5d0d633e5e12951f930740f868594637fd604f299d88a",
+        "bytes":  307648,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "mgba",
+        "library":  "libmgba_libretro_android.so",
+        "license":  "MPL-2.0",
+        "sha256":  "b5a6ed40ede735ea7f1d56916f4ceed8c2aabe4d481fe3383ae2b5e5485b6545",
+        "bytes":  2472240,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "mupen64plus_next_gles3",
+        "library":  "libmupen64plus_next_gles3_libretro_android.so",
+        "license":  "GPL-2.0",
+        "sha256":  "4335b6b118873b04f7f752ed618e5690855def9263c6d4eaf2af366e647bc3c7",
+        "bytes":  6203328,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "melondsds",
+        "library":  "libmelondsds_libretro_android.so",
+        "license":  "GPL-3.0",
+        "sha256":  "9915df9386e7dec21ef1a9584e56d1fb1386ff60e5cc3b5ea411b5926a02d8a0",
+        "bytes":  6098584,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "dolphin",
+        "library":  "libdolphin_libretro_android.so",
+        "license":  "GPL-2.0+",
+        "sha256":  "bb9d5bb53ecfdcaec54929659209a0b957570f587c7ee443875216e7381b7db0",
+        "bytes":  15875928,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "azahar",
+        "library":  "libazahar_libretro.so",
+        "license":  "GPL-2.0+",
+        "sha256":  "4a27c3b05e51f349b9931530c9dfb27689293c458b27d8cc331dfc04c1eb3bc1",
+        "bytes":  39044992,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "cemu",
+        "library":  "libcemu_libretro_android.so",
+        "license":  "MPL-2.0",
+        "sha256":  "1ab7ac26fba1fdd39998fd02d26cc1643060931479f57a1ba9c285522ae0a817",
+        "bytes":  23129320,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "gearsystem",
+        "library":  "libgearsystem_libretro_android.so",
+        "license":  "GPL-3.0",
+        "sha256":  "2e991df6b6bb370d4c3bcdb3ee2e2ce1e724f3116dd30802cf9e6a2911ffb0b5",
+        "bytes":  874728,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "blastem",
+        "library":  "libblastem_libretro_android.so",
+        "license":  "GPL-3.0",
+        "sha256":  "bdfcb165d493e6cc30f6cc04418dfb57bb0792f2e00857e8a78d22c2bf53d34b",
+        "bytes":  31031552,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "mednafen_saturn",
+        "library":  "libmednafen_saturn_libretro_android.so",
+        "license":  "GPL-2.0",
+        "sha256":  "736e454fe5ab26e33996093de5702dd0234fd38789ba2eecb496bcff6763141a",
+        "bytes":  9709112,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "flycast",
+        "library":  "libflycast_libretro_android.so",
+        "license":  "GPL-2.0",
+        "sha256":  "81913f449009e89439159554e056a2ef46be12ddd1bc7b05478a728598fb23c9",
+        "bytes":  17199112,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "geolith",
+        "library":  "libgeolith_libretro_android.so",
+        "license":  "BSD-3-Clause",
+        "sha256":  "5d49c39b306993cfafd4be02f0ba0a49a3e416b9d8c650c539cdb6d63a2ee5fc",
+        "bytes":  908968,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "pcsx_rearmed",
+        "library":  "libpcsx_rearmed_libretro_android.so",
+        "license":  "GPL-2.0",
+        "sha256":  "f9a801b7ce259cd2a837ce96cd03642a68d51c222270e60e6dfee65d1f6011f9",
+        "bytes":  1586600,
+        "align":  "0x4000,0x4000,0x4000"
+    },
+    {
+        "id":  "play",
+        "library":  "libplay_libretro_android.so",
+        "license":  "BSD-2-Clause",
+        "sha256":  "2908546448c01305941665a5fd2d500339055b1c1620149d9d7e859995253abc",
+        "bytes":  5532104,
+        "align":  "0x4000,0x4000,0x4000"
+    }
+]

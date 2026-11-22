@@ -1,0 +1,5 @@
+# Copia este archivo como release-signing.properties (está ignorado por Git).
+storeFile=keystore/superretro-release.jks
+storePassword=CAMBIAR
+keyAlias=superretro
+keyPassword=CAMBIAR

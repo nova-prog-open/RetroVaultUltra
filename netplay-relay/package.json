@@ -1,0 +1,17 @@
+{
+  "name": "superretro-netplay-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Opaque two-peer WebSocket relay for SuperRetro Ultra private rooms",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "8.23.0"
+  }
+}

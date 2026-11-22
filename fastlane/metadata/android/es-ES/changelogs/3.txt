@@ -1,0 +1,4 @@
+- Nueva variante 100 % FOSS sin bibliotecas propietarias ni Google Play Billing, lista para Obtainium, IzzyOnDroid y F-Droid.
+- Auto-Cheats automáticos desde fuentes reales multiconsola y descarga opcional de base offline.
+- Corrección OpenGL ES 3 para Azahar (3DS) y menú de pausa fijado en partida para listas largas de cheats.
+- Política de privacidad y avisos completos de software libre integrados en Personalizar.

@@ -1,0 +1,10 @@
+RetroVault Ultra is a 100% free, ad-free, open-source multi-system retro library host and Libretro front-end for Android.
+
+Key Features:
+- Modern console-inspired cartridge grid & classic list views via Android Storage Access Framework (SAF).
+- Supports on-demand official open-source Libretro cores, automatic community box-art scraping, and public Auto-Cheats (Libretro DB, GeckoCodes, CTRPF, PCSX2 patches, and Cemu packs).
+- Customizable on-screen touch layouts per console, pixel/CRT shaders, hardware controller auto-detection, Savestates (slots 1-6), and atomic SRAM persistence.
+- Local Wi-Fi LAN rollback multiplayer with automatic mDNS room discovery.
+- Includes the original built-in open demo "Star Blaster 16" so you can test video, audio, cheats, and controls out of the box.
+
+Disclaimer: RetroVault Ultra does NOT include commercial ROMs, disc images, proprietary BIOS files, or decryption keys. Users must supply their own legally obtained backups.
