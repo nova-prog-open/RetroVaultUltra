@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Hub
 import androidx.compose.material.icons.rounded.Lan
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Stop
@@ -27,6 +28,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -41,11 +43,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.superretro.ultra.domain.model.ConsoleSystem
 import com.superretro.ultra.domain.model.GameRom
 import com.superretro.ultra.netplay.LanRoomInfo
 import com.superretro.ultra.netplay.NetplayTelemetry
 import com.superretro.ultra.netplay.OnlineRoomCode
+import com.superretro.ultra.ui.components.ClassicSectionHeader
+import com.superretro.ultra.ui.components.ConsoleArtBadge
+import com.superretro.ultra.ui.components.StatusPill
 import com.superretro.ultra.ui.theme.LocalSuperRetroPalette
 
 @Composable
@@ -64,7 +72,8 @@ fun MultiplayerScreen(
     onJoinManualIp: (String, Int, GameRom) -> Unit,
     onHostOnline: (String, GameRom) -> Unit,
     onJoinOnline: (String, GameRom) -> Unit,
-    onStopSession: () -> Unit
+    onStopSession: () -> Unit,
+    onOpenMenu: (() -> Unit)? = null
 ) {
     val palette = LocalSuperRetroPalette.current
     var selectedRom by remember(roms) { mutableStateOf(roms.firstOrNull()) }
@@ -81,15 +90,39 @@ fun MultiplayerScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Text("MULTIPLAYER ROLLBACK", style = MaterialTheme.typography.headlineMedium, color = palette.textPrimary)
-            Text(
-                "Juega por Wi-Fi/LAN o por Internet con una sala privada (NES, SNES, GBA, Genesis, PS1, Star Blaster 16).",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (onOpenMenu != null) {
+                        IconButton(onClick = onOpenMenu) {
+                            Icon(Icons.Rounded.Menu, contentDescription = "Abrir menú", tint = palette.textPrimary)
+                        }
+                    }
+                    Column {
+                        Text("Multijugador", style = MaterialTheme.typography.headlineMedium, color = palette.textPrimary)
+                        Text(
+                            text = "Juego cooperativo o versus por Wi-Fi LAN / Internet",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+
+                StatusPill(
+                    text = if (telemetry.connected) "Conectado" else "Listo",
+                    tint = if (telemetry.connected) Color(0xFF34D399) else palette.primary
+                )
+            }
         }
 
         // Player nickname & active telemetry
@@ -99,7 +132,7 @@ fun MultiplayerScreen(
                 color = palette.surface,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, palette.borderGlow, RoundedCornerShape(16.dp))
+                    .border(1.dp, palette.outline, RoundedCornerShape(16.dp))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
@@ -112,6 +145,7 @@ fun MultiplayerScreen(
                             onValueChange = onPlayerNameChange,
                             label = { Text("Tu nombre de jugador") },
                             singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1f)
                         )
                         if (telemetry.active) {
@@ -121,7 +155,7 @@ fun MultiplayerScreen(
                             ) {
                                 Icon(Icons.Rounded.Stop, contentDescription = null)
                                 Spacer(Modifier.width(4.dp))
-                                Text("Cerrar Sala")
+                                Text("Cerrar")
                             }
                         }
                     }
@@ -138,7 +172,7 @@ fun MultiplayerScreen(
                             Text(
                                 text = "Estado: ${telemetry.role.label}",
                                 style = MaterialTheme.typography.titleSmall,
-                                color = if (telemetry.connected) Color(0xFF4ADE80) else palette.textPrimary
+                                color = if (telemetry.connected) Color(0xFF34D399) else palette.textPrimary
                             )
                             Text(
                                 text = telemetry.statusNote,
@@ -148,9 +182,9 @@ fun MultiplayerScreen(
                         }
                         if (telemetry.connected) {
                             Text(
-                                text = "${telemetry.pingMs} ms • RB ${telemetry.rollbackCount}",
+                                text = "${telemetry.pingMs} ms · RB ${telemetry.rollbackCount}",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = Color(0xFF38BDF8)
+                                color = palette.secondary
                             )
                         }
                     }
@@ -163,13 +197,12 @@ fun MultiplayerScreen(
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = palette.surface,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(1.dp, palette.outline, RoundedCornerShape(16.dp))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Rounded.WifiTethering, contentDescription = null, tint = palette.primary)
-                        Text("Crear Sala Wi-Fi / Hotspot (Jugador 1)", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
-                    }
+                    ClassicSectionHeader(title = "Crear Sala Wi-Fi (Jugador 1)")
 
                     Row(
                         modifier = Modifier
@@ -181,7 +214,13 @@ fun MultiplayerScreen(
                             FilterChip(
                                 selected = selectedRom?.id == rom.id,
                                 onClick = { selectedRom = rom },
-                                label = { Text("${rom.console.shortTag}: ${rom.cleanTitle}") }
+                                label = {
+                                    Text(
+                                        text = "${rom.console.shortTag}: ${rom.cleanTitle}",
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             )
                         }
                     }
@@ -189,12 +228,21 @@ fun MultiplayerScreen(
                     Button(
                         onClick = { selectedRom?.let(onHostRoom) },
                         enabled = selectedRom != null,
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.primary,
+                            contentColor = palette.onPrimary
+                        ),
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(Icons.Rounded.Hub, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Abrir Sala LAN y Jugar (${selectedRom?.cleanTitle ?: "Selecciona juego"})")
+                        Text(
+                            text = "Abrir Sala LAN (${selectedRom?.cleanTitle ?: "Selecciona juego"})",
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }
@@ -202,38 +250,36 @@ fun MultiplayerScreen(
 
         // Discovered LAN rooms
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = if (isScanning) "Salas LAN detectadas (Escaneando...)" else "Salas LAN detectadas",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = palette.textPrimary
-                )
-                OutlinedButton(onClick = onStartScan) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("Buscar")
-                }
-            }
+            ClassicSectionHeader(
+                title = "Salas LAN detectadas",
+                badgeText = if (isScanning) "Escaneando…" else "${discoveredRooms.size}",
+                actionLabel = "Buscar",
+                onAction = onStartScan
+            )
         }
 
         if (discoveredRooms.isEmpty()) {
             item {
-                Text(
-                    text = "No se detectaron salas mDNS aún. Abre una sala en otro teléfono/tablet bajo la misma red Wi-Fi o conéctate por IP directa abajo.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary,
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(palette.surface, RoundedCornerShape(12.dp))
-                        .padding(14.dp)
-                )
+                        .background(palette.surface, RoundedCornerShape(14.dp))
+                        .border(1.dp, palette.outline, RoundedCornerShape(14.dp))
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(Icons.Rounded.WifiTethering, contentDescription = null, tint = palette.secondary)
+                    Text(
+                        text = "No se detectaron salas mDNS aún. Abre una sala en otro dispositivo bajo la misma red Wi-Fi o conéctate por IP abajo.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
             }
         } else {
             items(discoveredRooms, key = { "${it.hostAddress}:${it.port}" }) { room ->
+                val console = remember(room.consoleId) { ConsoleSystem.fromId(room.consoleId) }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -241,21 +287,25 @@ fun MultiplayerScreen(
                         .border(1.dp, palette.secondary.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    ConsoleArtBadge(console = console, size = 40.dp)
                     Column(modifier = Modifier.weight(1f)) {
                         Text(room.gameTitle, style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
                         Text(
-                            text = "Host: ${room.hostPlayer} • ${room.hostAddress}:${room.port} (${room.consoleId.uppercase()})",
+                            text = "Host: ${room.hostPlayer} · ${room.hostAddress}:${room.port}",
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary
                         )
                     }
                     Button(
                         onClick = { onJoinRoom(room) },
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.secondary)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.primary,
+                            contentColor = palette.onPrimary
+                        )
                     ) {
-                        Text("Unirse (P2)")
+                        Text("Unirse", fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -266,9 +316,11 @@ fun MultiplayerScreen(
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = palette.surface,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(1.dp, palette.outline, RoundedCornerShape(16.dp))
             ) {
-                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Icon(Icons.Rounded.Lan, contentDescription = null, tint = palette.tertiary)
                         Text("Conexión Directa por IP:Puerto", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
@@ -281,8 +333,9 @@ fun MultiplayerScreen(
                         OutlinedTextField(
                             value = manualIp,
                             onValueChange = { manualIp = it },
-                            label = { Text("IP del Host") },
+                            label = { Text("IP Host") },
                             singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1.4f)
                         )
                         OutlinedTextField(
@@ -290,16 +343,21 @@ fun MultiplayerScreen(
                             onValueChange = { manualPort = it },
                             label = { Text("Puerto") },
                             singleLine = true,
-                            modifier = Modifier.weight(0.7f)
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.weight(0.75f)
                         )
                         Button(
                             onClick = {
                                 val rom = selectedRom ?: return@Button
                                 val p = manualPort.toIntOrNull() ?: 55435
                                 onJoinManualIp(manualIp, p, rom)
-                            }
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = palette.primary,
+                                contentColor = palette.onPrimary
+                            )
                         ) {
-                            Text("Conectar")
+                            Text("Conectar", fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -310,22 +368,24 @@ fun MultiplayerScreen(
         item {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = palette.surfaceElevated,
-                modifier = Modifier.fillMaxWidth()
+                color = palette.surface,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(1.dp, palette.outline, RoundedCornerShape(16.dp))
             ) {
                 Column(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Public, contentDescription = null, tint = palette.tertiary, modifier = Modifier.size(30.dp))
+                        Icon(Icons.Rounded.Public, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(28.dp))
                         Column {
                             Text("Salas privadas por Internet", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
                             Text(
                                 if (isOnlineRelayConfigured) {
-                                    "Relay WebSocket cifrado listo. Comparte únicamente el código de seis caracteres."
+                                    "Relay WebSocket cifrado listo. Comparte el código de seis caracteres."
                                 } else {
-                                    "Salas por Internet en preparación. El multijugador LAN Wi-Fi ya funciona sin servidor."
+                                    "Relay opcional en preparación. El modo LAN Wi-Fi funciona directamente sin servidor."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.textSecondary
@@ -343,23 +403,30 @@ fun MultiplayerScreen(
                             onValueChange = { onlineRoomCode = OnlineRoomCode.normalize(it).take(6) },
                             label = { Text("Código de sala") },
                             supportingText = {
-                                if (!OnlineRoomCode.isValid(onlineRoomCode)) Text("Usa seis caracteres sin I, O, 0 ni 1")
+                                if (!OnlineRoomCode.isValid(onlineRoomCode)) {
+                                    Text("6 caracteres sin I, O, 0 ni 1")
+                                }
                             },
                             singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1f)
                         )
                         OutlinedButton(
                             onClick = { onlineRoomCode = OnlineRoomCode.generate() },
                             enabled = isOnlineRelayConfigured
                         ) {
-                            Text("Nuevo")
+                            Icon(Icons.Rounded.Refresh, contentDescription = "Nuevo código", modifier = Modifier.size(16.dp))
                         }
                         Button(
                             onClick = {
                                 val rom = selectedRom ?: return@Button
                                 onHostOnline(onlineRoomCode, rom)
                             },
-                            enabled = isOnlineRelayConfigured && selectedRom != null && OnlineRoomCode.isValid(onlineRoomCode)
+                            enabled = isOnlineRelayConfigured && selectedRom != null && OnlineRoomCode.isValid(onlineRoomCode),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = palette.primary,
+                                contentColor = palette.onPrimary
+                            )
                         ) {
                             Text("Crear")
                         }
@@ -368,8 +435,7 @@ fun MultiplayerScreen(
                                 val rom = selectedRom ?: return@Button
                                 onJoinOnline(onlineRoomCode, rom)
                             },
-                            enabled = isOnlineRelayConfigured && selectedRom != null && OnlineRoomCode.isValid(onlineRoomCode),
-                            colors = ButtonDefaults.buttonColors(containerColor = palette.secondary)
+                            enabled = isOnlineRelayConfigured && selectedRom != null && OnlineRoomCode.isValid(onlineRoomCode)
                         ) {
                             Text("Unirse")
                         }

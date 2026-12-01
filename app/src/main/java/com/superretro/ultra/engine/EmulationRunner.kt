@@ -27,6 +27,14 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.ZipInputStream
 
+data class SaveSlotInfo(
+    val slot: Int,
+    val exists: Boolean,
+    val lastModifiedMs: Long = 0L,
+    val sizeBytes: Long = 0L,
+    val thumbnailPath: String? = null
+)
+
 data class EmulationStatus(
     val isRunning: Boolean = false,
     val isPaused: Boolean = false,
@@ -232,6 +240,44 @@ class EmulationRunner(
         } finally {
             pausedFlag.set(wasPaused)
         }
+    }
+
+    fun listSaveSlots(rom: GameRom, maxSlots: Int = 6): List<SaveSlotInfo> {
+        val dir = File(context.filesDir, "savestates/${rom.crc32}")
+        return (1..maxSlots).map { slot ->
+            val stateFile = File(dir, "slot_$slot.state")
+            val thumbFile = File(dir, "slot_$slot.png")
+            if (stateFile.exists()) {
+                SaveSlotInfo(
+                    slot = slot,
+                    exists = true,
+                    lastModifiedMs = stateFile.lastModified(),
+                    sizeBytes = stateFile.length(),
+                    thumbnailPath = thumbFile.takeIf { it.exists() }?.absolutePath
+                )
+            } else {
+                SaveSlotInfo(slot = slot, exists = false)
+            }
+        }
+    }
+
+    fun saveSlotThumbnail(rom: GameRom, slot: Int, pngBytes: ByteArray) {
+        if (pngBytes.isEmpty()) return
+        runCatching {
+            val dir = File(context.filesDir, "savestates/${rom.crc32}").apply { mkdirs() }
+            File(dir, "slot_$slot.png").writeBytes(pngBytes)
+        }
+    }
+
+    fun deleteSaveSlot(slot: Int): Boolean {
+        val rom = activeRom ?: return false
+        val dir = File(context.filesDir, "savestates/${rom.crc32}")
+        val stateDeleted = File(dir, "slot_$slot.state").delete()
+        File(dir, "slot_$slot.png").delete()
+        if (stateDeleted) {
+            _status.value = _status.value.copy(toastMessage = "Slot $slot eliminado")
+        }
+        return stateDeleted
     }
 
     fun showToast(message: String) {

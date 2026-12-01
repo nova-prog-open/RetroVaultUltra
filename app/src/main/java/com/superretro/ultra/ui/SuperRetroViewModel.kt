@@ -384,6 +384,10 @@ class SuperRetroViewModel(application: Application) : AndroidViewModel(applicati
         viewModelScope.launch { prefsRepo.setPlayerName(name) }
     }
 
+    fun setHapticFeedback(enabled: Boolean) {
+        viewModelScope.launch { prefsRepo.setHapticFeedback(enabled) }
+    }
+
     fun loadTouchLayout(consoleId: String, orientation: ControlOrientation): TouchControlLayout =
         prefsRepo.loadTouchLayout(consoleId, orientation)
 

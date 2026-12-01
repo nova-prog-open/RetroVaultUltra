@@ -13,6 +13,19 @@ enum class RetroThemePreset(
     val textPrimaryHex: Long,
     val textSecondaryHex: Long
 ) {
+    CLASSICBOY_GOLD(
+        id = "classicboy_gold",
+        title = "ClassicBoy Gold",
+        subtitle = "Carbón consola, acento dorado ámbar y cian táctil",
+        backgroundHex = 0xFF0D1117,
+        surfaceHex = 0xFF161B22,
+        surfaceElevatedHex = 0xFF21262D,
+        primaryHex = 0xFFF59E0B,
+        secondaryHex = 0xFF38BDF8,
+        tertiaryHex = 0xFF34D399,
+        textPrimaryHex = 0xFFF8FAFC,
+        textSecondaryHex = 0xFF94A3B8
+    ),
     SNES_USA(
         id = "snes_usa",
         title = "SNES Classic (USA)",
@@ -81,13 +94,20 @@ enum class RetroThemePreset(
 
     companion object {
         fun fromId(id: String): RetroThemePreset =
-            entries.firstOrNull { it.id == id } ?: SNES_USA
+            entries.firstOrNull { it.id == id } ?: CLASSICBOY_GOLD
     }
 }
 
 enum class LibraryViewMode(val label: String) {
     CARTRIDGE_GRID("Cuadrícula Cartuchos"),
     CLASSIC_LIST("Lista Clásica")
+}
+
+enum class LibrarySortOrder(val label: String) {
+    RECENT("Recientes"),
+    TITLE_ASC("A–Z"),
+    CONSOLE("Consola"),
+    FAVORITES("Favoritos")
 }
 
 enum class VideoFilterMode(val nativeCode: Int, val label: String) {
@@ -104,11 +124,12 @@ enum class AspectRatioMode(val nativeCode: Int, val label: String) {
 }
 
 data class AppPreferences(
-    val themeId: String = RetroThemePreset.SNES_USA.id,
+    val themeId: String = RetroThemePreset.CLASSICBOY_GOLD.id,
     val viewMode: LibraryViewMode = LibraryViewMode.CARTRIDGE_GRID,
     val gridDensityColumns: Int = 0, // 0 = Auto (adaptable)
     val videoFilter: VideoFilterMode = VideoFilterMode.CRT_SCANLINES,
     val aspectMode: AspectRatioMode = AspectRatioMode.FIT_DAR,
     val showHudTelemetry: Boolean = true,
-    val playerName: String = "Jugador1"
+    val playerName: String = "Jugador1",
+    val hapticFeedback: Boolean = true
 )

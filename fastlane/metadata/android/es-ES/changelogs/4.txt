@@ -1,0 +1,3 @@
+- Interfaz renovada en Inicio, Biblioteca, Catálogo de Núcleos, Cheats, Personalización y controles táctiles del reproductor
+- Nuevas pruebas unitarias para estado de UI y disposición de controles
+- Configuración de Gradle compatible con F-Droid: se eliminó foojay y se verificó Gradle 9.1.0 por SHA-256

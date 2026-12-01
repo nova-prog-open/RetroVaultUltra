@@ -31,11 +31,12 @@ class PreferencesRepository(
         val ASPECT_MODE = stringPreferencesKey("aspect_mode")
         val SHOW_HUD = booleanPreferencesKey("show_hud")
         val PLAYER_NAME = stringPreferencesKey("player_name")
+        val HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback")
     }
 
     val preferencesFlow: Flow<AppPreferences> = context.superRetroDataStore.data.map { prefs ->
         AppPreferences(
-            themeId = prefs[Keys.THEME_ID] ?: RetroThemePreset.SNES_USA.id,
+            themeId = prefs[Keys.THEME_ID] ?: RetroThemePreset.CLASSICBOY_GOLD.id,
             viewMode = runCatching {
                 LibraryViewMode.valueOf(prefs[Keys.VIEW_MODE] ?: LibraryViewMode.CARTRIDGE_GRID.name)
             }.getOrDefault(LibraryViewMode.CARTRIDGE_GRID),
@@ -47,7 +48,8 @@ class PreferencesRepository(
                 AspectRatioMode.valueOf(prefs[Keys.ASPECT_MODE] ?: AspectRatioMode.FIT_DAR.name)
             }.getOrDefault(AspectRatioMode.FIT_DAR),
             showHudTelemetry = prefs[Keys.SHOW_HUD] ?: true,
-            playerName = prefs[Keys.PLAYER_NAME] ?: "Jugador1"
+            playerName = prefs[Keys.PLAYER_NAME] ?: "Jugador1",
+            hapticFeedback = prefs[Keys.HAPTIC_FEEDBACK] ?: true
         )
     }
 
@@ -92,6 +94,10 @@ class PreferencesRepository(
 
     suspend fun setPlayerName(name: String) {
         context.superRetroDataStore.edit { it[Keys.PLAYER_NAME] = name.trim().ifBlank { "Jugador1" } }
+    }
+
+    suspend fun setHapticFeedback(enabled: Boolean) {
+        context.superRetroDataStore.edit { it[Keys.HAPTIC_FEEDBACK] = enabled }
     }
 
     fun loadTouchLayout(consoleId: String, orientation: ControlOrientation): TouchControlLayout =
